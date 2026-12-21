@@ -3,6 +3,10 @@
 Arivuno is a local-first Chromium extension that removes YouTube Shorts entry
 points and redirects recognized Shorts pages to a local block screen.
 
+This repository contains the core filter, activation controls and theme
+switch. For installation and support, visit [arivuno.com](https://arivuno.com/).
+The core excludes the optional setup report and feedback tools.
+
 ## License
 
 Required Notice: Copyright © 2026 Andrei Medvedev.

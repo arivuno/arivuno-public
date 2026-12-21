@@ -13,6 +13,11 @@ const manifest = JSON.parse(
 	await readFile(resolve(outputDirectory, 'manifest.json'), 'utf8'),
 );
 
+assert.equal(
+	manifest.version,
+	packageMetadata.version,
+	'Manifest version must match package.json',
+);
 assert.equal(manifest.manifest_version, 3, 'Manifest V3 is required');
 assert.deepEqual(
 	Object.keys(manifest).sort(),

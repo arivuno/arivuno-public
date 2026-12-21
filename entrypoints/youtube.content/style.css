@@ -10,6 +10,10 @@ html[data-arivuno-enabled]
 		grid-shelf-view-model:has(ytm-shorts-lockup-view-model-v2),
 		ytd-rich-section-renderer:has(ytm-shorts-lockup-view-model),
 		ytd-rich-section-renderer:has(ytm-shorts-lockup-view-model-v2),
+		ytd-guide-renderer
+			ytd-guide-entry-renderer:has(
+				> a#endpoint[role='link'][title='Shorts']:not([href])
+			),
 		yt-tab-shape[tab-title='Shorts'],
 		yt-tab-shape:has(a[href$='/shorts']),
 		tp-yt-paper-tab:has(a[href$='/shorts'])

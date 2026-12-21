@@ -325,3 +325,32 @@ test('activation and registration survive a service-worker restart', async ({
 	).toHaveCount(1);
 	await expect(youtubePage.getByTestId('guide-short')).toBeHidden();
 });
+
+test('hides the full guide Shorts endpoint without an href only while enabled', async ({
+	page,
+	extension,
+}) => {
+	await page.goto(YOUTUBE_HOME_URL);
+	const entry = page.getByTestId('guide-shorts-endpoint');
+	const link = entry.locator('a');
+	await expect(entry).toBeVisible();
+
+	const options = await enableArivuno(extension);
+	await page.reload();
+	await expect(entry).toHaveCount(1);
+	await expect(entry).toBeHidden();
+
+	// YouTube may reuse a guide row. A channel can also be named Shorts.
+	await link.evaluate((item) => item.setAttribute('href', '/@Shorts'));
+	await expect(entry).toBeVisible();
+	await link.evaluate((item) => {
+		item.setAttribute('title', 'Subscriptions');
+		item.removeAttribute('href');
+	});
+	await expect(entry).toBeVisible();
+	await link.evaluate((item) => item.setAttribute('title', 'Shorts'));
+	await expect(entry).toBeHidden();
+
+	await options.getByRole('button', {name: 'Disable Arivuno'}).click();
+	await expect(entry).toBeVisible();
+});
