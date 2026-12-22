@@ -97,6 +97,10 @@ h1 {
 	margin-top: 36px;
 }
 
+.button[hidden] {
+	display: none;
+}
+
 .button {
 	display: inline-flex;
 	min-height: 48px;

@@ -12,16 +12,29 @@
 	<body>
 		<main class="shell">
 			<section id="manage-card" class="card" aria-labelledby="page-title">
-				<div class="brand" aria-label="Arivuno">
-					<img
-						class="brand-mark"
-						src="/icon/48.png"
-						alt=""
-						width="40"
-						height="40"
-					/>
-					<span>Arivuno</span>
+				<div class="page-header">
+					<div class="brand" aria-label="Arivuno">
+						<img
+							class="brand-mark"
+							src="/icon/48.png"
+							alt=""
+							width="40"
+							height="40"
+						/>
+						<span>Arivuno</span>
+					</div>
+					<button
+						id="theme-toggle"
+						class="button button-secondary"
+						type="button"
+						role="switch"
+						aria-checked="false"
+						aria-label="Dark theme"
+					>
+						Dark theme
+					</button>
 				</div>
+				<p id="theme-note" class="note" aria-live="polite" hidden></p>
 
 				<p class="eyebrow">Local control</p>
 				<h1 id="page-title">Choose when Arivuno runs.</h1>
@@ -63,7 +76,7 @@
 
 				<p id="error" class="error" role="alert" hidden></p>
 
-				<div id="off-actions" class="actions">
+				<div id="off-actions" class="actions" hidden>
 					<button
 						id="enable-button"
 						class="button button-primary"
@@ -83,8 +96,17 @@
 				</div>
 
 				<div id="on-actions" class="actions" hidden>
+					<button
+						id="retry-button"
+						class="button button-primary"
+						type="button"
+						hidden
+					>
+						Retry status check
+					</button>
 					<a
 						class="button button-primary"
+						id="open-youtube"
 						href="https://www.youtube.com/"
 						target="_blank"
 						rel="noopener noreferrer"

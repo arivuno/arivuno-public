@@ -1,7 +1,7 @@
 This product includes third-party software:
 
-WXT 0.21.3
-https://github.com/wxt-dev/wxt/tree/wxt-v0.21.3
+WXT 0.21.5
+https://github.com/wxt-dev/wxt/tree/wxt-v0.21.5
 
 MIT License
 

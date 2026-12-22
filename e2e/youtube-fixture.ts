@@ -231,7 +231,12 @@ function renderYouTubePage(url: URL): string {
 	return documentShell(
 		'Home',
 		`
-			<ytd-guide-renderer><ytd-guide-entry-renderer data-testid="guide-short"><span aria-hidden="true">Shorts icon</span><a href="/shorts/">Shorts</a></ytd-guide-entry-renderer></ytd-guide-renderer>
+			<ytd-guide-renderer>
+				<ytd-guide-entry-renderer data-testid="guide-short"><span aria-hidden="true">Shorts icon</span><a href="/shorts/">Shorts</a></ytd-guide-entry-renderer>
+				<ytd-guide-entry-renderer data-testid="guide-shorts-endpoint">
+					<a id="endpoint" role="link" tabindex="0" title="Shorts">Shorts</a>
+				</ytd-guide-entry-renderer>
+			</ytd-guide-renderer>
 			<ytd-mini-guide-renderer><ytd-mini-guide-entry-renderer data-testid="mini-guide-short"><span aria-hidden="true">Shorts icon</span><a href="/shorts/">Shorts</a></ytd-mini-guide-entry-renderer></ytd-mini-guide-renderer>
 			<ytd-rich-shelf-renderer data-testid="home-rich-shelf" is-shorts>Shorts shelf</ytd-rich-shelf-renderer>
 			<ytd-rich-item-renderer data-testid="home-rich-card"><a href="/shorts/${VIDEO_ID}">Short</a></ytd-rich-item-renderer>

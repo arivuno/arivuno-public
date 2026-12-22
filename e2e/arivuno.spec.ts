@@ -53,9 +53,7 @@ test('blocks the Shorts feed without offering Watch once', async ({page}) => {
 	await expect(
 		page.getByRole('heading', {name: 'Shorts feed blocked'}),
 	).toBeVisible();
-	await expect(
-		page.getByRole('link', {name: 'Watch once in the regular player'}),
-	).toBeHidden();
+	await expect(page.locator('#watch-link')).toBeHidden();
 });
 
 test('intercepts an ordinary in-page Short click', async ({page}) => {
@@ -121,9 +119,7 @@ test('keeps Back and Forward safe after the target fragment is scrubbed', async 
 	await expect(
 		page.getByRole('heading', {name: 'Shorts feed blocked'}),
 	).toBeVisible();
-	await expect(
-		page.getByRole('link', {name: 'Watch once in the regular player'}),
-	).toBeHidden();
+	await expect(page.locator('#watch-link')).toBeHidden();
 });
 
 test('opens Watch once in the regular player', async ({page}) => {

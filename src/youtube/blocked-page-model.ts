@@ -23,8 +23,7 @@ export function createBlockedPageModel(hash: string): BlockedPageModel {
 	return {
 		eyebrow: 'YouTube Shorts',
 		title: 'Shorts feed blocked',
-		message:
-			'Arivuno stopped the endless Shorts feed before it opened. Head back when you are ready.',
+		message: 'Arivuno interrupted the Shorts feed. You can go back now.',
 		watchUrl: null,
 	};
 }

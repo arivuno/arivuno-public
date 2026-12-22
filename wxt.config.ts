@@ -13,6 +13,8 @@ export default defineConfig({
 		minimum_chrome_version: '105',
 		permissions: ['storage', 'scripting'],
 		host_permissions: [],
+		// Keep the verified manifest shape. Activation registers scripts at runtime.
+		content_scripts: [],
 		action: {
 			default_title: 'Manage Arivuno',
 		},
