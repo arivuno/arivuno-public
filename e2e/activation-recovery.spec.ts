@@ -60,3 +60,54 @@ for (const mode of ['refused', 'rejected', 'timeout'] as const) {
 		}
 	});
 }
+
+test('a temporary clear during slow repair never offers Not now and Disable wins', async ({
+	context,
+	extension,
+}) => {
+	const page = await enableArivuno(extension);
+	const worker = context
+		.serviceWorkers()
+		.find((item) => new URL(item.url()).host === extension.id);
+	if (!worker) throw new Error('Missing extension worker');
+	await worker.evaluate(async () => {
+		const api = globalThis as unknown as {
+			chrome: {
+				scripting: {
+					unregisterContentScripts: () => Promise<void>;
+					registerContentScripts: (scripts: unknown[]) => Promise<void>;
+				};
+			};
+			finishRepair?: () => void;
+		};
+		const scripting = api.chrome.scripting;
+		await scripting.unregisterContentScripts();
+		const register = scripting.registerContentScripts.bind(scripting);
+		scripting.registerContentScripts = async (scripts) => {
+			await new Promise<void>((resolve) => {
+				api.finishRepair = resolve;
+			});
+			await register(scripts);
+		};
+	});
+	await page.reload();
+	await expect.poll(() => extension.getActivationState()).toBeUndefined();
+	await expect(page.locator('#status')).toContainText('unavailable', {
+		timeout: 8500,
+	});
+	await expect(page.locator('#not-now-button')).toBeHidden();
+	await expect(page.locator('#enable-button')).toBeHidden();
+	await expect(page.locator('#retry-button')).toBeEnabled();
+	await page.locator('#disable-button').click();
+	await expect(page.locator('#manage-card')).toHaveAttribute(
+		'aria-busy',
+		'true',
+	);
+	await worker.evaluate(() => {
+		(globalThis as unknown as {finishRepair: () => void}).finishRepair();
+	});
+	await expect(page.locator('#status')).toContainText('is off');
+	await expect(page.locator('#enable-button')).toBeEnabled();
+	expect(await extension.getActivationState()).toBeUndefined();
+	expect(await extension.getRegistrations()).toEqual([]);
+});

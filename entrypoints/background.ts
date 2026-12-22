@@ -2,6 +2,7 @@ import {createActivationController} from '../src/activation/controller';
 import {
 	ACTIVATION_ENABLE_MESSAGE,
 	ACTIVATION_GET_MESSAGE,
+	ACTIVATION_STATUS_MESSAGE,
 	isActivationCommand,
 	type ActivationCommand,
 	type ActivationResponse,
@@ -89,6 +90,10 @@ export default defineBackground(() => {
 		try {
 			if (message.type === ACTIVATION_GET_MESSAGE) {
 				return {ok: true, enabled: await controller.reconcile()};
+			}
+
+			if (message.type === ACTIVATION_STATUS_MESSAGE) {
+				return {ok: true, enabled: await controller.status()};
 			}
 
 			if (message.type === ACTIVATION_ENABLE_MESSAGE) {

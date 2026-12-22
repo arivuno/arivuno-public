@@ -75,6 +75,37 @@ function createHarness(options: HarnessOptions = {}) {
 }
 
 describe('activation controller', () => {
+	test('status waits for repair and does not change registration or storage', async () => {
+		const harness = createHarness({state: createEnabledActivationState()});
+		const repair = harness.controller.reconcile();
+		const status = harness.controller.status();
+		await expect(repair).resolves.toBe(true);
+		await expect(status).resolves.toBe(true);
+		expect(harness.events.slice(-3)).toEqual([
+			'write',
+			'read',
+			'inspect-registration',
+		]);
+	});
+
+	test('status keeps an outdated agreement off even with a registered script', async () => {
+		const harness = createHarness({
+			state: {
+				enabled: true,
+				disclosureVersion: ACTIVATION_DISCLOSURE_VERSION - 1,
+			},
+			registrationIsExpected: true,
+		});
+		await expect(harness.controller.status()).resolves.toBe(false);
+		expect(harness.events).toEqual(['read']);
+	});
+
+	test('status reports inconsistent state without trying to repair it', async () => {
+		const harness = createHarness({state: createEnabledActivationState()});
+		await expect(harness.controller.status()).rejects.toThrow('disagree');
+		expect(harness.events).toEqual(['read', 'inspect-registration']);
+	});
+
 	test('registers the packaged script before storing activation', async () => {
 		const harness = createHarness();
 

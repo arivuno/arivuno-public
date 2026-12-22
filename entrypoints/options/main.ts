@@ -2,13 +2,11 @@ import {
 	ACTIVATION_DISABLE_MESSAGE,
 	ACTIVATION_ENABLE_MESSAGE,
 	ACTIVATION_GET_MESSAGE,
+	ACTIVATION_STATUS_MESSAGE,
 	isActivationResponse,
 	type ActivationCommand,
 } from '../../src/activation/protocol';
-import {
-	ACTIVATION_STORAGE_KEY,
-	isEnabledActivationState,
-} from '../../src/activation/state';
+import {ACTIVATION_STORAGE_KEY} from '../../src/activation/state';
 const ACTIVATION_ERROR_MESSAGE =
 	'Arivuno could not update its local activation. Try again.';
 const card = requireElement<HTMLElement>('manage-card');
@@ -42,8 +40,12 @@ browser.storage.onChanged.addListener((changes, areaName) => {
 	const change = changes[ACTIVATION_STORAGE_KEY];
 
 	if (areaName === 'local' && change !== undefined) {
-		stateRevision += 1;
-		render(isEnabledActivationState(change.newValue));
+		// Repair can clear and restore the flag. Only the queued result is final.
+		status.textContent = 'Checking local activation…';
+		offActions.hidden = true;
+		onActions.hidden = true;
+		reloadNote.hidden = true;
+		void sendActivationCommand(ACTIVATION_STATUS_MESSAGE);
 	}
 });
 
@@ -52,6 +54,7 @@ void sendActivationCommand(ACTIVATION_GET_MESSAGE);
 async function sendActivationCommand(
 	type: ActivationCommand['type'],
 ): Promise<void> {
+	stateRevision += 1;
 	const requestRevision = stateRevision;
 	setBusy(true);
 	clearError();
@@ -80,7 +83,7 @@ async function sendActivationCommand(
 		);
 	} finally {
 		clearTimeout(timer);
-		setBusy(false);
+		if (stateRevision === requestRevision) setBusy(false);
 	}
 }
 

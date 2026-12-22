@@ -17,6 +17,7 @@ export interface ActivationController {
 	enable: () => Promise<boolean>;
 	disable: () => Promise<boolean>;
 	reconcile: () => Promise<boolean>;
+	status: () => Promise<boolean>;
 }
 
 export function createActivationController(
@@ -144,5 +145,16 @@ export function createActivationController(
 			return true;
 		});
 
-	return {enable, disable, reconcile};
+	// Observe a settled operation without starting another repair from a storage event.
+	const status = (): Promise<boolean> =>
+		enqueue(async () => {
+			const enabled = isEnabledActivationState(await dependencies.readState());
+			// Without valid consent even a leftover registration must stay inactive.
+			if (enabled && !(await dependencies.hasExpectedRegistration())) {
+				throw new Error('Activation and registration disagree');
+			}
+			return enabled;
+		});
+
+	return {enable, disable, reconcile, status};
 }
